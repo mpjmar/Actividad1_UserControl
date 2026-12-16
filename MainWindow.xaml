@@ -10,11 +10,109 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto">
         <StackPanel Margin="20">
             <GroupBox Header="Ejercicio 1 - ColorLabel" Padding="10" Margin="0,0,0,10">
-                <StackPanel Orientation="Vertical" Margin="20">
-                    <controls:ColorLabel Texto="Aprobado" ColorDeFondo="Green" />
-                    <controls:ColorLabel Texto="Pendiente" ColorDeFondo="Yellow" />
+                
+                <StackPanel Orientation="Horizontal" Margin="10">
+                    <controls:ColorLabel 
+                        Texto="Aprobado" 
+                        ColorDeFondo="Green"
+                        Foreground="White"
+                        Margin="10"
+                        />
+                    <controls:ColorLabel 
+                        Texto="Pendiente" 
+                        ColorDeFondo="Yellow"
+                        Margin="10"
+                        />
+                    <controls:ColorLabel 
+                        Texto="Sin color" 
+                        ColorDeFondo="LightGray"
+                        Margin="10"
+                        />
                 </StackPanel>
             </GroupBox>
+
+            <GroupBox Header="Ejercicio 2 - PriceCard" Margin="10">
+                <StackPanel Orientation="Horizontal" Margin="20">
+                    <controls:PriceCard 
+                        Precio="€49.99"
+                        Descripcion="Suscripción Mensual"
+                        Margin="10"
+                        />
+                    <controls:PriceCard 
+                        Precio="{Binding PrecioPremium}"
+                        Descripcion="Soporte Incluido"
+                        Margin="10"
+                        />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Ejercicio 3 - NumericInput (solo cifras)" Margin="10">
+                <StackPanel Orientation="Vertical" Margin="10" HorizontalAlignment="Left">
+                    <controls:NumericInput 
+                        Valor="{Binding Cantidad}"
+                        MaxLength="3"
+                        Margin="5"
+                        />
+                    <controls:NumericInput 
+                        Valor="{Binding Stock}"
+                        MaxLength="6"
+                        Margin="5"
+                        />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Ejercicio 4 - AlertIndicator" Margin="10">
+                <StackPanel Orientation="Vertical">
+                    <controls:AlertIndicator
+                        MensajePrincipal="Conexión OK"
+                        AlertaActiva="False"
+                        MensajeAdvertencia="Error de red."
+                        Margin="5"
+                        />
+                    <controls:AlertIndicator
+                        MensajePrincipal="Procesando Datos"
+                        AlertaActiva="True"
+                        MensajeAdvertencia="Alta latencia."
+                        Margin="5"
+                        />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Ejercicio 5 - FixedLengthInput" Margin="10">
+                <StackPanel Orientation="Vertical" Margin="10">
+                    <controls:FixedLengthInput
+                        LongitudMaxima="8"
+                        Placeholder="Escriba código postal"
+                        Valor="{Binding CodigoPostal}"
+                        Margin="0,0,0,5"
+                        />
+
+                     <controls:FixedLengthInput
+                        LongitudMaxima="4"
+                        Placeholder="PIN de seguridad"
+                        Valor="{Binding PINUsuario}"
+                        />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="Ejercicio 6 - CoordinateDisplay" Margin="10">
+                <StackPanel Orientation="Horizontal" Margin="15">
+                    <controls:CoordinateDisplay
+                        Titulo="Posición GPS"
+                        CoordenadaX="12.55"
+                        CoordenadaY="-78.10"
+                        Margin="0,0,0,8"
+                        />
+
+                    <controls:CoordinateDisplay
+                        Titulo="Posición Actual"
+                        CoordenadaX="{Binding Latitud}"
+                        CoordenadaY="{Binding Longitud}"
+                        Margin="25,0,0,8"
+                        />
+                </StackPanel>
+            </GroupBox>
+
         </StackPanel>
     </ScrollViewer>
 </Window>

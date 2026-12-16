@@ -1,0 +1,17 @@
+﻿<UserControl x:Class="Actividad1_UserControl.Controls.AlertIndicator"
+             x:Name="root"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <TextBlock Text="{Binding MensajePrincipal, ElementName=root}"
+                   FontWeight="Bold"/>
+        <TextBlock Text="{Binding MensajeAdvertencia, ElementName=root}"
+                   Foreground="Red"
+                   Visibility="{Binding AlertaActiva, ElementName=root,
+                                Converter={StaticResource BoolToVisibility}}"/>
+    </StackPanel>
+</UserControl>

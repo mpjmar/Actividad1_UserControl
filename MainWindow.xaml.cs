@@ -1,22 +1,22 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
 namespace Actividad1_UserControl
 {
-
     public partial class MainWindow : Window
     {
+        public string PrecioPremium { get; set; } = "€99.99";
+        public string Cantidad { get; set; } = "5";
+        public string Stock { get; set; } = "120";
+        public string CodigoPostal { get; set; } = string.Empty;
+        public string PINUsuario { get; set; } = string.Empty;
+
+        public double Latitud { get; set; } = 36.7406537;
+        public double Longitud { get; set; } = -4.5548782;
+
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = this;
         }
     }
 }

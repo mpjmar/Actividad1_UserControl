@@ -1,0 +1,11 @@
+﻿<UserControl x:Class="Actividad1_UserControl.Controls.NumericInput"
+             x:Name="root"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <TextBox x:Name="textBox"
+             Width="100"
+             Text="{Binding Valor, ElementName=root, Mode=TwoWay,
+                            UpdateSourceTrigger=PropertyChanged}"
+             MaxLength="{Binding MaxLength, ElementName=root}"
+             PreviewTextInput="TextBox_PreviewTextInput"/>
+</UserControl>

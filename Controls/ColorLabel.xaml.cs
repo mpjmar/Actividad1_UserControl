@@ -12,24 +12,27 @@ namespace Actividad1_UserControl.Controls
             InitializeComponent();
         }
 
-        public static readonly DependencyProperty TextoProperty =
+        public static readonly DependencyProperty TextProperty =
             DependencyProperty.Register("Texto", typeof(string), typeof(ColorLabel),
-                new PropertyMetadata("Etiqueta"));
+                new PropertyMetadata(string.Empty));
 
         public string Texto
         {
-            get { return (string)GetValue(TextoProperty); }
-            set { SetValue(TextoProperty, value); }
+            get { return (string)GetValue(TextProperty); }
+            set { SetValue(TextProperty, value); }
         }
 
         public static readonly DependencyProperty ColorDeFondoProperty =
-            DependencyProperty.Register("ColorDeFondo", typeof(Brush), typeof(ColorLabel),
+            DependencyProperty.Register(
+                nameof(ColorDeFondo),
+                typeof(SolidColorBrush),
+                typeof(ColorLabel),
                 new PropertyMetadata(Brushes.Transparent));
 
-        public Brush ColorDeFondo
-        {
-            get { return (Brush)GetValue(ColorDeFondoProperty); }
-            set { SetValue(ColorDeFondoProperty, value); }
-        }
-    }
+                public SolidColorBrush ColorDeFondo
+                {
+                    get { return (SolidColorBrush)GetValue(ColorDeFondoProperty); }
+                    set { SetValue(ColorDeFondoProperty, value); }
+                }
+            }
 }

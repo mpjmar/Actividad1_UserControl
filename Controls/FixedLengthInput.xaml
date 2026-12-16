@@ -1,0 +1,41 @@
+﻿<UserControl x:Class="Actividad1_UserControl.Controls.FixedLengthInput"
+             x:Name="root"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <Grid Width="235" HorizontalAlignment="Left">
+            <TextBox x:Name="entrada"
+                     Text="{Binding Valor, ElementName=root, Mode=TwoWay,
+                                    UpdateSourceTrigger=PropertyChanged}"
+                     MaxLength="{Binding LongitudMaxima, ElementName=root}"/>
+
+            <TextBlock Text="{Binding Placeholder, ElementName=root}"
+                       Margin="6,0,0,0"
+                       HorizontalAlignment="Left"
+                       VerticalAlignment="Center"
+                       Foreground="Gray"
+                       IsHitTestVisible="False">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Text, ElementName=entrada}"
+                                         Value="">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsKeyboardFocused, ElementName=entrada}"
+                                         Value="True">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </Grid>
+
+        <TextBlock Text="{Binding LongitudMaxima, ElementName=root,
+                                  StringFormat='{}Máx: {0} caracteres'}"
+                   FontSize="10"
+                   Foreground="Gray"/>
+    </StackPanel>
+</UserControl>
