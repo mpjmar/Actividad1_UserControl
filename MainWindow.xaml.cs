@@ -10,8 +10,8 @@ namespace Actividad1_UserControl
         public string CodigoPostal { get; set; } = string.Empty;
         public string PINUsuario { get; set; } = string.Empty;
 
-        public double Latitud { get; set; } = 36.7406537;
-        public double Longitud { get; set; } = -4.5548782;
+        public double Latitud { get; set; } = 0;
+        public double Longitud { get; set; } = 0;
 
         public MainWindow()
         {

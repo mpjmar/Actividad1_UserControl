@@ -96,19 +96,19 @@
             </GroupBox>
 
             <GroupBox Header="Ejercicio 6 - CoordinateDisplay" Margin="10">
-                <StackPanel Orientation="Horizontal" Margin="15">
+                <StackPanel Orientation="Vertical" Margin="15">
                     <controls:CoordinateDisplay
-                        Titulo="Posición GPS"
-                        CoordenadaX="12.55"
-                        CoordenadaY="-78.10"
+                        Titulo="Sevilla: "
+                        CoordenadaX="37.3891"
+                        CoordenadaY="-5.9845"
                         Margin="0,0,0,8"
                         />
 
                     <controls:CoordinateDisplay
-                        Titulo="Posición Actual"
+                        Titulo="Sin valores:  "
                         CoordenadaX="{Binding Latitud}"
                         CoordenadaY="{Binding Longitud}"
-                        Margin="25,0,0,8"
+                        Margin="0,0,0,8"
                         />
                 </StackPanel>
             </GroupBox>

@@ -2,17 +2,12 @@
              x:Name="root"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StackPanel>
+    <StackPanel Orientation="Horizontal">
         <TextBlock Text="{Binding Titulo, ElementName=root}"
                    FontWeight="Bold"
-                   Margin="0,0,0,4"/>
-        <TextBlock>
-            <Run Text="X: "/>
-            <Run Text="{Binding CoordenadaX, ElementName=root}"/>
-        </TextBlock>
-        <TextBlock>
-            <Run Text="Y: "/>
-            <Run Text="{Binding CoordenadaY, ElementName=root}"/>
-        </TextBlock>
+                   Margin="0,0,8,0"/>
+        <TextBlock Text="{Binding CoordenadaX, ElementName=root}"
+                   Margin="0,0,8,0"/>
+        <TextBlock Text="{Binding CoordenadaY, ElementName=root}"/>
     </StackPanel>
 </UserControl>
